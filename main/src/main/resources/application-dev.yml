@@ -1,0 +1,95 @@
+
+spring:
+  datasource:
+    url: ${DB_URL_MAIN_SYSTEM:jdbc:postgresql://localhost:5432/Fluently}
+    username: ${DB_USERNAME_MAIN_SYSTEM:Frilancer}
+    password: ${DB_PASSWORD_MAIN_SYSTEM:Frilancer-2026}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never
+
+  data:
+    redis:
+      host: ${REDIS_HOST_MAIN_SYSTEM:localhost}
+      port: ${REDIS_PORT_MAIN_SYSTEM:6379}
+      password: ${REDIS_PASSWORD_MAIN_SYSTEM:}
+
+  mail:
+    host: ${MAIL_HOST_MAIN_SYSTEM:localhost}
+    port: ${MAIL_PORT_MAIN_SYSTEM:1025}
+    username: ${MAIL_USERNAME_MAIN_SYSTEM:}
+    password: ${MAIL_PASSWORD_MAIN_SYSTEM:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH_MAIN_SYSTEM:false}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS_MAIN_SYSTEM:false}
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID_MAIN_SYSTEM:google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET_MAIN_SYSTEM:google-client-secret}
+            scope:
+              - openid
+              - profile
+              - email
+
+servlet:
+  multipart:
+    max-file-size: 1024MB
+    max-request-size: 1100MB
+
+app:
+  upload:
+    dir: ./media
+  frontend-url: ${FRONTEND_URL_MAIN_SYSTEM:http://localhost:5173}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS_MAIN_SYSTEM:http://localhost:5173,http://localhost:3000}
+  ai:
+    base-url: ${AI_SERVICE_URL_MAIN_SYSTEM:http://localhost:8000}
+    service-key: ${AI_SERVICE_KEY_MAIN_SYSTEM:fluently-internal-key}
+  auth:
+    verification-code-expiration-minutes: ${VERIFICATION_CODE_EXPIRATION_MINUTES_MAIN_SYSTEM:15}
+    access-expiration-millis: ${JWT_EXPIRATION_MAIN_SYSTEM:900000}
+    refresh-expiration-millis: ${JWT_REFRESH_EXPIRATION_MAIN_SYSTEM:604800000}
+    jwt-secret: ${JWT_SECRET_MAIN_SYSTEM:change-this-super-secret-key-for-production-32-bytes-minimum}
+    issuer: ${JWT_ISSUER_MAIN_SYSTEM:fluently-main}
+    password-pattern: ${PASSWORD_PATTERN_MAIN_SYSTEM:^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$}
+
+admin:
+  username: ${ADMIN_LOGIN_MAIN_SYSTEM}
+  password: ${ADMIN_PAROL_MAIN_SYSTEM}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+  #logging:
+  #  level:
+  #    org.springframework: DEBUG
+  #    org.springdoc: DEBUG
+  #    com.example.kindergarden: DEBUG

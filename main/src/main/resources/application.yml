@@ -1,0 +1,14 @@
+
+server:
+  port: ${SERVER_PORT_MAIN_SYSTEM:1111}
+
+spring:
+  application:
+    name: main
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE_MAIN_SYSTEM:dev}
+
+  web:
+    resources:
+      static-locations: classpath:/static/,classpath:/public/
